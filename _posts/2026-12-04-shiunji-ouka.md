@@ -2,7 +2,7 @@
 title: "Shiunji-Ouka"
 date: 2026-12-04 20:29:45 +0700
 categories: [DFIR Labs, Medium]
-tags: [ftk-imager, linux, ransomware, deobfuscation]
+tags: [linux, IR, forensic, malware]
 render_with_liquid: false
 ---
 

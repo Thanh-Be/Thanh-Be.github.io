@@ -2,7 +2,7 @@
 title: "Lost In Router"
 date: 2026-12-02 13:49:11 +0700
 categories: [DFIR Labs, Medium]
-tags: [ftk-imager, router, openwrt, cve-2022-28927]
+tags: [linux, IR, forensic, malware]
 render_with_liquid: false
 ---
 
