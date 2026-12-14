@@ -1,0 +1,81 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ===== Theme tím đen ===== */
+:root,
+:root[data-bs-theme] {
+  color-scheme: dark;
+
+  --accent: #a855f7;
+  --accent-soft: rgb(168 85 247 / 14%);
+  --accent-border: rgb(168 85 247 / 40%);
+
+  /* Nền */
+  --main-bg: #120d1c;
+  --topbar-bg: rgb(18 13 28 / 70%);
+  --main-border-color: #2a2040;
+  --card-bg: #1a1328;
+  --card-hover-bg: #251b3a;
+  --card-header-bg: #211833;
+  --highlight-bg-color: #0c0813;
+  --tb-odd-bg: #1d1530;
+  --tb-even-bg: #171024;
+
+  /* Sidebar */
+  --sidebar-bg: linear-gradient(180deg, #1f0b33 0%, #0e0718 100%);
+  --sidebar-border-color: #2c1a45;
+  --sidebar-hover-bg: rgb(168 85 247 / 14%);
+  --sidebar-btn-bg: #24143a;
+  --site-title-color: #b9a8d4;
+  --site-subtitle-color: #9584b0;
+  --avatar-border-color: #c4a1f5;
+
+  /* Chữ, link */
+  --link-color: #c084fc;
+  --link-underline-color: #6b3fa0;
+  --toc-highlight: #c084fc;
+  --input-focus-border-color: var(--accent);
+}
+
+/* Chữ monospace giống ảnh mẫu */
+#sidebar .site-subtitle,
+#sidebar .nav-link span,
+#panel-wrapper .post-tag {
+  font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
+#sidebar .site-subtitle {
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Tag ở cột phải */
+#panel-wrapper .post-tag {
+  color: #d8b4fe;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+/* Bôi đen chữ và câu slogan */
+::selection {
+  background: #7e22ce;
+  color: #fff;
+}
+
+.slogan {
+  display: inline-block;
+  background: #7e22ce;
+  color: #fff;
+}

@@ -1,8 +1,12 @@
 ---
-# the default layout is 'page'
+title: $whoami
 icon: fas fa-info-circle
 order: 4
 ---
 
-> Add Markdown syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+## Thanh-Be
+
+Hack to learn not learn to hack.
+{: .slogan }
+
+Write-up các bài Digital Forensics and Incident Response (DFIR) mình đã làm.
