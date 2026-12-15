@@ -189,21 +189,21 @@ Trong suốt quá trình tấn công, chỉ có 2 tệp thực thi độc hại 
 
 
 ---
+## \# Quá trình điều tra
 
-## \# QUá trình điều tra 
-
-Initial Access  ──► git clone repo y0r111/atlas
-Execution       ──► chạy inter.woff2 độc hại trong repo
-Download        ──► tải Serv1ce.ps1 từ 172.31.57.172:8000
-Drop malware    ──► WindowsUpdate.exe vào AppData\Local\Temp
-Persistence     ──► copy WindowsUpdate.exe vào Startup của user kimsh
-C2              ──► kết nối 172.31.57.172:8080 (mã hóa AES)
-Recon           ──► whoami, ipconfig, dir, netstat → C:\Temp\cmd_out.txt
-Drop infostealer──► tải và chạy WarFault.exe
-Collection      ──► dữ liệu trình duyệt → C:\Temp\browser_data
-Staging         ──► nén thành C:\Temp\data.zip
-Exfiltration    ──► gửi data.zip tới 192.168.1.42:5418
-
+```text
+Initial Access   ──► git clone repo y0r111/atlas
+Execution        ──► chạy inter.woff2 độc hại trong repo
+Download         ──► tải Serv1ce.ps1 từ 172.31.57.172:8000
+Drop malware     ──► WindowsUpdate.exe vào AppData\Local\Temp
+Persistence      ──► copy WindowsUpdate.exe vào Startup của user kimsh
+C2               ──► kết nối 172.31.57.172:8080 (mã hóa AES)
+Recon            ──► whoami, ipconfig, dir, netstat → C:\Temp\cmd_out.txt
+Drop infostealer ──► tải và chạy WarFault.exe
+Collection       ──► dữ liệu trình duyệt → C:\Temp\browser_data
+Staging          ──► nén thành C:\Temp\data.zip
+Exfiltration     ──► gửi data.zip tới 192.168.1.42:5418
+```
 
 
 
