@@ -80,7 +80,7 @@ Như phân tích ở Q4
 
 <img width="1917" height="800" alt="image" src="https://github.com/user-attachments/assets/3ecbb9da-20e2-48bb-9b51-9b1e05ef4312" />
 
-## Đáp án: 04-12-2026 13:20:17_kimsh
+### Đáp án: 04-12-2026 13:20:17_kimsh
 
 ## \# Q6. What is the IP address and port of the primary C2 server?
 > *“Format: IP:PORT”*
@@ -141,7 +141,8 @@ Trong hàm drop_and_run_infostealer(), nó đã tải xuống tệp WarFault.exe
 Phân tích tệp \Windows\Prefetch\WARFAULT.EXE-4C9A2E13.pf bằng PECmd 
 
 <img width="1605" height="470" alt="image" src="https://github.com/user-attachments/assets/e7de2783-1ad0-4b9b-b6ee-26c94f1fc31e" />
-Đáp án: 04-12-2026 13:20:54
+
+### Đáp án: 04-12-2026 13:20:54
 
 ## \# Q11. What is the absolute filesystem path of the executable responsible for unauthorized data collection?
 > *“Format: C:\Path\To\Executable.exe”*
