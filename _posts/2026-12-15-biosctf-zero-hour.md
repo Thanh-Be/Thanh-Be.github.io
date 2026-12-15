@@ -127,11 +127,11 @@ Phân tích tệp \Windows\Prefetch\WARFAULT.EXE-4C9A2E13.pf bằng PECmd
 ## \# Q11. What is the absolute filesystem path of the executable responsible for unauthorized data collection?
 > *“Format: C:\Path\To\Executable.exe”*
 
-Như đã phân tích trong hàm <code><span style="color:red">drop_</span>and_run_infostealer</code> mã độc lấy tên người dùng hiện tại (kimsh qua GetUserNameA) và tải tệp thực thi infostealer WarFault.exe về 
-Kiểm tra Event ID 4688 vào khoảng thời gian 13:21:40. iến trình này cũng được ghi nhận chạy từ đúng đường dẫn C:\Users\kimsh\AppData\Local\Temp\WarFault.exe để gom và nén dữ liệu trình duyệt (C:\Temp\browser_data $\rightarrow$ C:\Temp\data.zip)
-<img width="823" height="532" alt="image" src="https://github.com/user-attac<img width="1541" height="576" alt="image" src="https://github.com/user-attachments/assets/30d1023c-e8d0-4b64-ae8e-5fad697f6033" />
-hments/assets/01d2ad7f-2672-47dc-8e70-e26151507052" />
+Như đã phân tích trong hàm `drop_and_run_infostealer`, mã độc lấy tên người dùng hiện tại (`kimsh` qua `GetUserNameA`) và tải tệp thực thi infostealer `WarFault.exe` về máy. Kiểm tra Event ID 4688 vào khoảng thời gian `13:21:40`, tiến trình này cũng được ghi nhận chạy từ đúng đường dẫn `C:\Users\kimsh\AppData\Local\Temp\WarFault.exe` để gom và nén dữ liệu trình duyệt (`C:\Temp\browser_data` $\rightarrow$ `C:\Temp\data.zip`).
 
+<img width="823" height="532" alt="image" src="https://github.com/user-attachments/assets/01d2ad7f-2672-47dc-8e70-e26151507052" />
+
+<img width="1541" height="576" alt="image" src="https://github.com/user-attachments/assets/30d1023c-e8d0-4b64-ae8e-5fad697f6033" />
 
 ### Đáp án: C:\Users\kimsh\AppData\Local\Temp\WarFault.exe
 
