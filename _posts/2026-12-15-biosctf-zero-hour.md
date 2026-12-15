@@ -17,7 +17,8 @@ Quan sát tổng quan Evidence Tree của ảnh đĩa Zero Hour.E01, ngoài các
 
 ## \# Q1. What is the filename of the artifact responsible for initiating the compromise?
 > *“Format: Filename.ext”*
--Kiểm tra file History trong Edge
+
+- Kiểm tra file History trong Edge
 <img width="1902" height="731" alt="image" src="https://github.com/user-attachments/assets/5297aacd-81f2-43f7-9f96-406355d5c5d0" />
 
  
