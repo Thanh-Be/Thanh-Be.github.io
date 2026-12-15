@@ -19,13 +19,16 @@ Quan sát tổng quan Evidence Tree của ảnh đĩa Zero Hour.E01, ngoài các
 > *“Format: Filename.ext”*
 
 - Kiểm tra file History trong Edge
+  
 <img width="1902" height="731" alt="image" src="https://github.com/user-attachments/assets/5297aacd-81f2-43f7-9f96-406355d5c5d0" />
 
  
 -Phát hiện nạn nhân đã truy cập https://github.com/y0r111/atlas và tải xuống thông qua lệnh git clone
+
 <img width="1906" height="796" alt="image" src="https://github.com/user-attachments/assets/8df4ab46-bf60-478e-a77f-dfd3472fa4b7" />
 
 -Kiểm tra thư mục dự án atlas sẽ thấy tệp tin độc hại 
+
 <img width="1917" height="786" alt="image" src="https://github.com/user-attachments/assets/0bd051e6-dda6-4b6e-82a3-09f993778fcc" />
 
 
@@ -41,10 +44,13 @@ Tập lệnh tải xuống Serv1ce.ps1 vào thư mục Temp thông qua http://17
 
 ## \# Q3. What is the filename of the primary malicious executable introduced onto the compromised workstation?
 > *“Format: Filename.ext”*
-Phát hiện tệp WindowsUpdate.exe được tạo ngày 12/4/2026 nằm cạnh thư viện mã hóa libcrypto-4-x64.dll. Về bản chất, các tiến trình cập nhật hợp pháp của Windows (wuauclt.exe, UsoClient.exe) luôn nằm trong C:\Windows\System32 hoặc WinSxS và có chữ ký số của Microsoft, không bao giờ tồn tại trong AppData\Local\Temp của người dùng. Đây là tiến trình đang lưu ý 
+
+Phát hiện tệp WindowsUpdate.exe được tạo ngày 12/4/2026 nằm cạnh thư viện mã hóa libcrypto-4-x64.dll. Về bản chất, các tiến trình cập nhật hợp pháp của Windows (wuauclt.exe, UsoClient.exe) luôn nằm trong C:\Windows\System32 hoặc WinSxS và có chữ ký số của Microsoft, không bao giờ tồn tại trong AppData\Local\Temp của người dùng. Đây là tiến trình đang lưu ý
+
 <img width="1917" height="785" alt="image" src="https://github.com/user-attachments/assets/b734a3da-2a0c-4cc9-8151-f5bcb550978e" />
 
 Kiểm tra lại file WindowsUpdate.exe xác nhận đây là malware
+
 <img width="1917" height="915" alt="image" src="https://github.com/user-attachments/assets/2b7a4790-ba97-4c2b-b061-2216975e86b7" />
 
 
@@ -55,6 +61,7 @@ Kiểm tra lại file WindowsUpdate.exe xác nhận đây là malware
 > *“Format: YYYY-MM-DD HH:MM:SS”*
 
 Phân tích WINDOWSUPDATE.EXE-C210D63B.pf (Windows\Prefetch) bằng Pecmd
+
 <img width="1917" height="990" alt="image" src="https://github.com/user-attachments/assets/a53098a3-4002-4cbc-8f5f-1a916e3d439f" />
 
 
@@ -65,9 +72,12 @@ Phân tích WINDOWSUPDATE.EXE-C210D63B.pf (Windows\Prefetch) bằng Pecmd
 > *“Format: YYYY-MM-DD HH:MM:SS_username”*
 
 
-Như phân tích ở Q4 <img width="1895" height="741" alt="image" src="https://github.com/user-attachments/assets/31277d16-ede7-4181-810d-6aeaee8e4054" />
+Như phân tích ở Q4
+
+<img width="1895" height="741" alt="image" src="https://github.com/user-attachments/assets/31277d16-ede7-4181-810d-6aeaee8e4054" />
 
 Điều này cho thấy kỹ thuật duy trì quyền truy cập (Persistence) của mã độc là sao chép WindowsUpdate.exe vào thư mục Startup của user kimsh
+
 <img width="1917" height="800" alt="image" src="https://github.com/user-attachments/assets/3ecbb9da-20e2-48bb-9b51-9b1e05ef4312" />
 
 ## Đáp án: 04-12-2026 13:20:17_kimsh
@@ -77,6 +87,7 @@ Như phân tích ở Q4 <img width="1895" height="741" alt="image" src="https://
 
 Mở IDA để phân tích tĩnh WindowsUpdate.exe 
 Hàm connect_to_c2 chịu trách nhiệm thiết lập kết nối TCP đến máy chủ Command and Control (C2) thông qua địa chỉ IP 172.31.57.172 và cổng 8080. Đây là thành phần cho phép mã độc liên lạc với máy chủ điều khiển từ xa để phục vụ các hoạt động tiếp theo
+
 <img width="1206" height="481" alt="image" src="https://github.com/user-attachments/assets/dfd0bad0-212a-4b81-ac48-5d3d12602eb1" />
 
 ### Đáp án: 172.31.57.172:8080
@@ -85,6 +96,7 @@ Hàm connect_to_c2 chịu trách nhiệm thiết lập kết nối TCP đến m�
 > *“Format: String”*
 
 Nhìn lại vào hàm main . Biến v7  lưu cấu trúc chứa khóa mã hóa (encryption key) được thiết lập bên trong hàm init_crypto (tại địa chỉ 140001694) và sau đó được truyền vào decrypt_data
+
 <img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/577fd705-fd47-41d1-b761-ba8f8236c861" />
 
 <img width="1506" height="537" alt="image" src="https://github.com/user-attachments/assets/d3ba1ede-b3a5-453e-bcd9-b7928480c7e2" />
@@ -95,7 +107,9 @@ Nhìn lại vào hàm main . Biến v7  lưu cấu trúc chứa khóa mã hóa (
 > *“Format: command1, command2, command3”*
 
 Lệnh được gửi qua C2 và WindowsUpdate.exe thực thi nên chúng nhiều khả năng là tiến trình con của WindowsUpdate.exe, sau mốc 13:20:17
+
 <img width="1401" height="985" alt="image" src="https://github.com/user-attachments/assets/0c8b8901-b359-4813-a78f-402b04a8ce47" />
+
 Ngoài ra ở tiến trình AUDITPOL.EXE-FE8D42C2.pf đã chạy lúc 12/4/2026 1:18:12 PM (ngay trước khi tấn công) cho biết đây là Event ID 4688 như vậy các tiến trình con đều nằm trong Event 4688
 ```powershell
 Get-WinEvent -Path .\Security.evtx -FilterXPath "*[System[EventID=4688]]" -Oldest |
@@ -112,6 +126,7 @@ Get-WinEvent -Path .\Security.evtx -FilterXPath "*[System[EventID=4688]]" -Oldes
 > *“Format: C:\Path\To\File.ext”*
 
 Các lệnh: whoami, ipconfig, dir, netstat chuyển hướng đầu ra (stdout và stderr) vào file tạm này trước khi mã độc đọc nội dung, mã hóa AES-256 và gửi về máy chủ C2
+
 <img width="1916" height="716" alt="image" src="https://github.com/user-attachments/assets/91b845d8-6c48-49d4-a8ae-256a8b4de385" />
 
 ### Đáp án: C:\Temp\cmd_out.txt
@@ -120,8 +135,11 @@ Các lệnh: whoami, ipconfig, dir, netstat chuyển hướng đầu ra (stdout 
 > *“Format: YYYY-MM-DD HH:MM:SS”*
 
 Trong hàm drop_and_run_infostealer(), nó đã tải xuống tệp WarFault.exe và sao chép nó vào thư mục C:\Users\%s\AppData\Local\Temp\ rồi thực thi tệp đó
+
 <img width="1162" height="608" alt="image" src="https://github.com/user-attachments/assets/46ba9bf0-b23d-48b2-a1ee-57cb88de093b" />
+
 Phân tích tệp \Windows\Prefetch\WARFAULT.EXE-4C9A2E13.pf bằng PECmd 
+
 <img width="1605" height="470" alt="image" src="https://github.com/user-attachments/assets/e7de2783-1ad0-4b9b-b6ee-26c94f1fc31e" />
 Đáp án: 04-12-2026 13:20:54
 
@@ -140,6 +158,7 @@ Như đã phân tích trong hàm `drop_and_run_infostealer`, mã độc lấy t�
 > *“Format: C:\Path\To\File.ext”*
 
 Trong Security.evtx(ID 4688) ,lúc 13:21:40, tiến trình WarFault.exe đã thực thi lệnh nén toàn bộ dữ liệu thu thập được từ thư mục C:\Temp\browser_data thành một tệp nén duy nhất để chuẩn bị gửi ra ngoài
+
 <img width="901" height="581" alt="image" src="https://github.com/user-attachments/assets/4e7a1e06-459c-4a59-bd84-d3f0d0f414ec" />
 
 ### Đáp án: C:\Temp\data.zip
