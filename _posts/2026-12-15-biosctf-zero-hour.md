@@ -170,7 +170,7 @@ Trong suốt quá trình tấn công, chỉ có 2 tệp thực thi độc hại 
 
 ---
 
-## \# DFIR Investigation Flow (Q1 $\rightarrow$ Q14)
+## \# QUá trình điều tra 
 
 ```text
 Triage E01 (user kimsh) ──► Check Edge History  ──► Analyze inter.woff2 payload 
