@@ -88,6 +88,7 @@ Nhìn lại vào hàm main . Biến v7  lưu cấu trúc chứa khóa mã hóa (
 <img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/577fd705-fd47-41d1-b761-ba8f8236c861" />
 
 <img width="1506" height="537" alt="image" src="https://github.com/user-attachments/assets/d3ba1ede-b3a5-453e-bcd9-b7928480c7e2" />
+
 ## Đáp án: BytJrBVgxE90Qv40ifSnuO0OjIwU1kCA
 
 ## \# Q8. What system commands were executed by the attacker, in chronological order?
