@@ -169,34 +169,22 @@ Trong suốt quá trình tấn công, chỉ có 2 tệp thực thi độc hại 
 
 ---
 
-## \# Tổng kết Điều tra: Attack Chain & DFIR Investigation Flow
-
-### 1. Chuỗi Hành vi Tấn công (End-to-End Attack Chain)
+## \# DFIR Investigation Flow (Q1 $\rightarrow$ Q14)
 
 ```text
-[Initial Access] Git Clone repo độc hại ([github.com/y0r111/atlas](https://github.com/y0r111/atlas) -> inter.woff2)
+Triage E01 (user kimsh) ──► Check Edge History  ──► Analyze inter.woff2 payload 
        │
        ▼
-[Execution - Stage 1] inter.woff2 tải & chạy Serv1ce.ps1 (172.31.57.172:8000) qua PowerShell (tự xóa sau 3s)
+Check AppData\Local\Temp  ──► Parse WindowsUpdate.exe Prefetch  ──► Check $MFT & Startup Persistence 
        │
        ▼
-[Execution & Persistence] Thả & chạy WindowsUpdate.exe (13:20:17 UTC) + tự sao chép vào Startup của user kimsh
+Reverse WindowsUpdate.exe: C2 & AES Key  ──► Filter Event ID 4688 via cmd_out.txt 
        │
        ▼
-[Command & Control] Kết nối TCP tới C2 172.31.57.172:8080 | Mã hóa AES-256 (Key: BytJrBVgxE90Qv40ifSnuO0OjIwU1kCA)
+Reverse drop_and_run_infostealer & Parse WarFault Prefetch  ──► Trace 7z staging in Event ID 4688 
        │
        ▼
-[Discovery] Thực thi whoami, ipconfig, dir, netstat -> xuất tạm ra C:\Temp\cmd_out.txt -> mã hóa gửi về C2
-       │
-       ▼
-[Execution - Stage 2] Tải & kích hoạt Infostealer WarFault.exe (13:20:54 UTC) trong AppData\Local\Temp
-       │
-       ▼
-[Collection & Staging] Gom dữ liệu trình duyệt vào C:\Temp\browser_data -> nén thành C:\Temp\data.zip (13:21:40 UTC)
-       │
-       ▼
-[Exfiltration] Tuồn C:\Temp\data.zip ra máy chủ đích 192.168.1.42:5418 -> dọn dẹp dấu vết trên đĩa
-
+Trace Exfiltration IP:Port in Event ID 5156  ──► Filter out LOLBins & Count Malware 
 
 
 
